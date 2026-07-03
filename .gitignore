@@ -7,3 +7,6 @@ __pycache__/
 *.xlsx
 service_account.json
 CLAUDE.md
+.DS_Store
+venv/
+reports/

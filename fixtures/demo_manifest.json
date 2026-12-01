@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "project_id": "dbt_bank"
+  },
+  "nodes": {
+    "model.dbt_bank.stg_bank__transactions": {
+      "name": "stg_bank__transactions",
+      "resource_type": "model",
+      "schema": "staging",
+      "description": "Cleans raw bank transactions and extracts merchant names from narration.",
+      "depends_on": {
+        "nodes": ["source.dbt_bank.raw.raw_bank_transactions"]
+      },
+      "columns": {
+        "txn_id": {},
+        "narration": {},
+        "merchant": {},
+        "amount": {}
+      },
+      "tags": ["staging", "finance"],
+      "original_file_path": "models/staging/stg_bank__transactions.sql",
+      "compiled_code": "SELECT txn_id, narration, REGEXP_EXTRACT(narration, r'UPI/([^/]+)') AS merchant, amount FROM `demo.raw.raw_bank_transactions`"
+    },
+    "model.dbt_bank.int_bank_transactions": {
+      "name": "int_bank_transactions",
+      "resource_type": "model",
+      "schema": "intermediate",
+      "description": "Enriches staged transactions with merchant categories.",
+      "depends_on": {
+        "nodes": ["model.dbt_bank.stg_bank__transactions"]
+      },
+      "columns": {
+        "txn_id": {},
+        "merchant": {},
+        "amount": {}
+      },
+      "tags": ["intermediate"],
+      "original_file_path": "models/intermediate/int_bank_transactions.sql",
+      "compiled_code": "SELECT txn_id, merchant, amount FROM `demo.staging.stg_bank__transactions`"
+    },
+    "model.dbt_bank.fct_transactions": {
+      "name": "fct_transactions",
+      "resource_type": "model",
+      "schema": "marts",
+      "description": "Fact table of categorized bank transactions.",
+      "depends_on": {
+        "nodes": ["model.dbt_bank.int_bank_transactions"]
+      },
+      "columns": {
+        "txn_id": {},
+        "merchant": {},
+        "amount": {}
+      },
+      "tags": ["mart", "core"],
+      "original_file_path": "models/marts/fct_transactions.sql",
+      "compiled_code": "SELECT txn_id, merchant, amount FROM `demo.intermediate.int_bank_transactions`"
+    },
+    "test.dbt_bank.not_null_fct_transactions_merchant": {
+      "name": "not_null_fct_transactions_merchant",
+      "resource_type": "test",
+      "attached_node": "model.dbt_bank.fct_transactions",
+      "column_name": "merchant",
+      "test_metadata": {
+        "name": "not_null"
+      }
+    }
+  },
+  "sources": {
+    "source.dbt_bank.raw.raw_bank_transactions": {
+      "name": "raw_bank_transactions",
+      "identifier": "raw_bank_transactions",
+      "schema": "raw",
+      "database": "demo",
+      "description": "Raw bank statement feed ingested daily.",
+      "loaded_at_field": "ingested_at",
+      "columns": {
+        "txn_id": {},
+        "narration": {},
+        "amount": {},
+        "ingested_at": {}
+      }
+    }
+  }
+}

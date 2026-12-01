@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "unique_id": "test.dbt_bank.not_null_fct_transactions_merchant",
+      "status": "fail",
+      "failures": 23,
+      "message": "Got 23 results, configured to fail if != 0"
+    }
+  ]
+}

@@ -174,3 +174,37 @@ data-quality-agent/
 ├── reports/          ← saved incident reports (markdown)
 └── requirements.txt
 ```
+---
+
+## Offline Demo Replay (Zero GCP / LLM Credentials)
+
+Try full dbt lineage triage locally using the bundled `fixtures/` without BigQuery or API keys:
+
+```bash
+python demo_triage.py --format markdown
+python demo_triage.py --format json
+```
+
+## Multi-IDE Setup (`AGENTS.md`, `SKILL.md` & MCP)
+
+- **Universal instructions & skill:** `AGENTS.md` + `.github/skills/data-quality-triage/SKILL.md` (`agentskills.io`-compliant).
+- **MCP config (VS Code `.vscode/mcp.json` / Claude `.mcp.json` / Cursor `.cursor/mcp.json`):**
+  ```json
+  {
+    "mcpServers": {
+      "dbt-investigator": {
+        "command": "/path/to/venv/bin/python",
+        "args": ["/path/to/data-quality-agent/mcp_server.py"],
+        "env": {
+          "GCP_PROJECT": "your-project",
+          "DBT_MANIFEST_PATH": "/path/to/manifest.json",
+          "DBT_RUN_RESULTS_PATH": "/path/to/run_results.json"
+        }
+      }
+    }
+  }
+  ```
+
+## License
+
+[MIT](LICENSE)

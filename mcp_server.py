@@ -34,7 +34,10 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP  # MCP Python SDK 2.x
+except ImportError:  # pragma: no cover - MCP SDK 1.x
+    from mcp.server.fastmcp import FastMCP
 
 from agent import investigate
 from tools.dbt_tools import get_failing_tests, load_manifest

@@ -2,6 +2,6 @@ anthropic
 google-genai
 google-cloud-bigquery
 flask>=3.0.0
-mcp
+mcp>=1.0,<3
 pytest>=8.0.0
 langfuse>=4.0.0

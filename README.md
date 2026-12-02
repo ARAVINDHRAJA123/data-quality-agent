@@ -187,7 +187,7 @@ python demo_triage.py --format json
 
 ## Multi-IDE Setup (`AGENTS.md`, `SKILL.md` & MCP)
 
-- **Universal instructions & skill:** `AGENTS.md` + `.github/skills/data-quality-triage/SKILL.md` (`agentskills.io`-compliant).
+- **Universal instructions & skill:** `AGENTS.md` + `.github/skills/data-quality-triage/SKILL.md` (`agentskills.io`-compliant; mirrored to `.claude/skills/` and `.agents/skills/` for Claude Code and Codex).
 - **MCP config (VS Code `.vscode/mcp.json` / Claude `.mcp.json` / Cursor `.cursor/mcp.json`):**
   ```json
   {
